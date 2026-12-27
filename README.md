@@ -1,35 +1,31 @@
 # Moskee Arrahmaan Dordrecht — website
 
-Statische website (HTML/CSS/JS). Geen build-stap nodig: open `index.html` of upload
-de map naar elke webhost.
+Statische site. Nieuwe, nette structuur:
 
-## Structuur
 ```
-index.html          Homepage
-over-ons.html        Over ons
-steun-ons.html       Steun ons (contributie, incasso, donatie)
-activiteiten.html    Activiteiten + fotogalerij + WhatsApp
-onderwijs.html       Koranonderwijs
-contact.html         Contactgegevens + kaart
-css/style.css        Gedeelde stylesheet (design tokens bovenaan)
-js/main.js           Mobiel menu + jaartal
-images/              Foto's (personen zijn geblurd)
+/assets/
+    /css/style.css
+    /js/main.js
+    /images/        (WebP-foto's + favicon.png)
+    /fonts/
+/index.html, /over-ons.html, /onderwijs.html, ...   (bestanden)
+/.htaccess          (schone URL's, HTTPS, caching, gzip)
+/404.html
 ```
 
-## Nog in te vullen (placeholders)
-1. **Gebedstijden** — in `index.html`, bij het blok met `class="prayer__card"`,
-   staat een comment met de Mawaqit-iframe. Vervang de placeholder-slots door de
-   iframe en vul jullie Mawaqit-ID in.
-2. **Donatie/betaallinks** — knoppen met `href="#"` in `steun-ons.html`
-   (betaallink, automatische incasso, eenmalig doneren) koppelen aan de juiste URL's.
-3. **WhatsApp Community** — knop in `activiteiten.html` en `onderwijs.html`
-   koppelen aan de uitnodigingslink.
-4. **Social media** — nog niet toegevoegd aan de footer; links aanleveren dan zet ik
-   ze erbij.
+## Schone URL's
+Dankzij `.htaccess` (Apache) worden de pagina's bediend zonder `.html`:
+`/contact`, `/onderwijs`, enz. Oude `.html`-adressen leiden met een 301 door.
+De interne links en asset-paden zijn root-absoluut (`/assets/...`, `/contact`),
+dus de site draait vanaf de domein-root. Lokaal openen via dubbelklik (file://)
+werkt daarom niet meer; test via een server of op de hosting zelf.
 
-## Foto's / privacy
-- Alle herkenbare personen op de foto's zijn geblurd (conform de vraag), inclusief
-  `images/activiteiten-5.jpg` (zwembad), die inmiddels ook op `activiteiten.html` staat.
+## Afbeeldingen
+Alle foto's zijn losse, geoptimaliseerde **WebP**-bestanden met `width`, `height`,
+`loading="lazy"` en `decoding="async"`. Geen base64.
 
-## Kleuren (in css/style.css → :root)
-Brand-groen `#4A5B56` · brand-groen donker `#3A4844` · taupe-accent `#B2AFA0` (alleen op donkere vlakken of als rand/vulling) · warme off-white `#F4F2EC` · tekst `#242A27`.
+## Let op — header/footer
+Dit is een statische site zonder build-stap, dus header en footer staan per pagina
+herhaald. Dat is bewust en prima voor 7 pagina's. Wil je ze écht op één centrale
+plek beheren, dan is de nette weg een kleine build-stap (Astro of Eleventy) of
+server-side includes. Dat kan als vervolgstap.
